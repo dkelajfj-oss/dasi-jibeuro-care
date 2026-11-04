@@ -46,7 +46,7 @@ const styles = `
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
   .d-type[data-state="waiting"] .d-char{opacity:0}
-  h1 .d-char,.d-type[data-state="playing"] .d-char{
+  .d-english .d-char,h1 .d-char,.d-type[data-state="playing"] .d-char{
     animation:d-type-in 100ms ease-out var(--at) both
   }
   h1 .d-char{position:relative}
@@ -57,11 +57,16 @@ const styles = `
   @keyframes d-type-in{from{opacity:0}to{opacity:1}}
   @keyframes d-caret{0%{opacity:.72}100%{opacity:0}}
 }
+@media(prefers-reduced-motion:no-preference){
+h1 .d-type>span:last-child .d-word:last-child .d-char:last-child::after{animation:d-last-caret 850ms step-end 2450ms infinite}
+.d-english .d-char{animation:d-type-in 100ms ease-out var(--at) both}
+@keyframes d-last-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+}
 @media print{#home .d-char{opacity:1!important;animation:none!important}#home .d-char::after{display:none}}
 `;
 
-function typedLines(first: string, second: string) {
-  let elapsed = 0;
+function typedLines(first: string, second: string, start = 0, speed = 38) {
+  let elapsed = start;
   return <>
     <span className="sr-only">{first} {second}</span>
     <span className="d-type" aria-hidden="true">
@@ -70,7 +75,7 @@ function typedLines(first: string, second: string) {
         return <span key={line} className="block">{line.split(" ").map((word, wordIndex) => (
           <Fragment key={wordIndex}>{wordIndex > 0 && " "}<span className="d-word">{Array.from(word).map((char, i) => {
             const at = elapsed;
-            elapsed += /[,.?!]/.test(char) ? 105 : 38;
+            elapsed += speed;
             return <span key={i} className="d-char" style={{ "--at": at + "ms" } as CSSProperties}>{char}</span>;
           })}</span></Fragment>
         ))}</span>;
@@ -105,20 +110,21 @@ export default function Page() {
     setReady(false);
     setNeeds(old => old.includes(name) ? old.filter(n => n !== name) : [...old,name]);
   }
+  const [application, setApplication] = useState(false);
   return <main ref={root} id="home" lang="ko" className="overflow-x-clip bg-white text-black"><style>{styles}</style>
     <a href="#intro" className="absolute -top-20 left-3 z-50 bg-black px-5 py-3 text-white focus:top-3">본문으로 바로가기</a>
     <section className={"relative flex min-h-screen items-center overflow-hidden text-white " + media} style={{backgroundImage:`linear-gradient(#0009,#0009),${image(photos.home,1920)}`}}>
       <header className="absolute inset-x-0 top-0 z-10"><div className="flex h-[70px] items-center justify-between px-5 max-[360px]:px-3 min-[1025px]:h-[92px] min-[1025px]:px-[70px]">
         <a href="#home" className="flex items-center gap-2" aria-label="다시, 집으로 홈"><svg width="37" height="48" viewBox="0 0 37 48" fill="none" aria-hidden="true"><path d="M2 23 18.5 6 35 23M8 21v21h21V21M17 42V29h6v13" stroke="currentColor" strokeWidth="1.6"/><path d="m29 1 1.5 4L34 6.5 30.5 8 29 12l-1.5-4L24 6.5 27.5 5z" fill="currentColor"/></svg><span className="whitespace-nowrap text-[24px] font-bold leading-none tracking-[-.055em] max-[360px]:text-[20px]">다시, 집으로<small className="mt-1.5 block text-center text-[8px] tracking-[.22em]">DASI HOME CARE</small></span></a>
-        <nav aria-label="주 메뉴" className="flex items-center gap-3 max-[360px]:gap-1 min-[1025px]:gap-[clamp(20px,3.4vw,48px)]">{nav.map(([name,id]) => <a key={id} href={"#"+id} className="hidden text-base font-semibold min-[1025px]:block">{name}</a>)}<a className="grid min-h-[44px] place-items-center whitespace-nowrap bg-white px-2 text-sm font-bold text-black min-[1025px]:h-[46px] min-[1025px]:w-[107px]" href="#prepare">상담 준비하기</a><button type="button" aria-label="메뉴" aria-expanded={menu} aria-controls="small-nav" onClick={() => setMenu(!menu)} className="h-11 w-11 text-2xl min-[1025px]:hidden">{menu ? "×" : "☰"}</button></nav>
+        <nav aria-label="주 메뉴" className="flex items-center gap-3 max-[360px]:gap-1 min-[1025px]:gap-[clamp(20px,3.4vw,48px)]">{nav.map(([name,id]) => <a key={id} href={"#"+id} className="hidden text-base font-semibold min-[1025px]:block">{name}</a>)}<a className="grid min-h-[44px] place-items-center whitespace-nowrap bg-white px-2 text-sm font-bold text-black min-[1025px]:h-[46px] min-[1025px]:w-[107px]" href="#consult">전화 상담</a><button type="button" aria-label="메뉴" aria-expanded={menu} aria-controls="small-nav" onClick={() => setMenu(!menu)} className="h-11 w-11 text-2xl min-[1025px]:hidden">{menu ? "×" : "☰"}</button></nav>
       </div>{menu && <nav id="small-nav" aria-label="모바일 메뉴" className="grid bg-white px-5 py-3 text-black shadow min-[1025px]:hidden">{nav.map(([name,id]) => <a key={id} className="py-3" href={"#"+id} onClick={() => setMenu(false)}>{name}</a>)}</nav>}</header>
-      <div className="d-inner"><p className="text-[30px] font-bold leading-[1.3] tracking-[-.02em]">30 Days of Home Care</p><h1 className="text-[29px] font-bold leading-[1.3] tracking-[-.04em] md:text-[4.5vw]">{typedLines("퇴원 후 첫 30일,", "다시, 집으로.")}</h1></div>
+      <div className="d-inner"><p className="text-[30px] font-bold leading-[1.3] tracking-[-.02em] d-english">{typedLines("30 Days of Home Care", "", 0, 35)}</p><h1 className="text-[29px] font-bold leading-[1.3] tracking-[-.04em] md:text-[4.5vw]">{typedLines("퇴원 후 첫 30일,", "다시, 집으로.", 850, 70)}</h1></div>
     </section>
 
     <motion.section {...reveal} id="intro" className="d-split"><div className="d-copy">
       <p className={label}>WHO WE ARE</p><h2 className={heading+" min-[1025px]:text-[49px]"}>{typedLines("퇴원 날짜는 잡혔는데,", "내일부터 누가 챙겨드릴까요?")}</h2>
       <p className="mb-6 text-[15px] leading-[1.7] md:text-lg">천안의 식사·이동·생활 돌봄을 어르신 한 분의 일정에 맞춰 연결합니다.</p>
-      <ul className="space-y-3 text-[15px] leading-relaxed md:text-lg">{services.map(s => <li key={s.name}>{s.question}</li>)}</ul><a href="#care" className={rect+" mt-8"}>30일 돌봄 보기 ↓</a>
+      <ul className="space-y-3 text-[15px] leading-relaxed md:text-lg">{services.map(s => <li key={s.name}>{s.question}</li>)}</ul><a href="#care" className={rect+" mt-8"}>30일 돌봄 보기 ↓</a><a href="#consult" className={rect+" mt-3 ml-3"}>전화 문의 ↗</a>
     </div><div className="max-[1024px]:row-start-1 min-[1025px]:pl-[8vw]"><div aria-hidden="true" className={"d-visual "+media} style={{backgroundImage:image(photos.table)}}/></div></motion.section>
 
     <motion.section {...reveal} id="care" className="d-gallery" aria-label="30일 돌봄 계획"><div className="d-tile">
@@ -137,6 +143,22 @@ export default function Page() {
         <button id="make-brief" type="button" className={rect+" bg-black text-white"} onClick={() => setReady(true)}>내 상담 준비표 보기 →</button><p className="text-sm">준비표는 이 화면에서만 확인하며 상담 신청이 접수되지는 않습니다.</p>
         <div aria-live="polite">{ready && <div id="brief" className="border-l-2 border-black bg-white p-5"><h3 className="mb-3 text-xl font-bold">우리 가족 상담 준비표</h3><p id="timing-tip"><b>퇴원 시점 · {timing[when][0]}</b><br/>{timing[when][1]}</p><p id="company-tip" className="my-3"><b>가족 시간 · {company[slot][0]}</b><br/>{company[slot][1]}</p><ul id="need-tips" className="list-disc space-y-1 pl-5">{needs.length ? services.filter(s => needs.includes(s.name)).map(s => <li key={s.name}>{s.prep}</li>) : <li>하루 일과를 떠올리며 혼자 챙기기 어려운 일 한 가지를 적으세요.</li>}</ul>{CONTACT_URL && <a href={CONTACT_URL} className={rect+" mt-4"}>상담 문의하기 ↗</a>}</div>}</div>
       </div></section>
+
+    <section id="consult" className="bg-[#e9e6df] px-5 py-16 min-[1025px]:px-[8vw]">
+      <div className="mx-auto max-w-3xl"><p className={label}>CONSULTATION</p>
+      <h2 className={heading}>우리 가족의 돌봄, 함께 상의해요.</h2>
+      <p className="mb-6 leading-relaxed">연락 가능한 시간과 도움이 필요한 항목을 알려주세요.</p>
+      <a href="#consult-form" className={rect+" mb-3 w-full bg-black py-5 text-lg text-white"}>전화 상담 신청하기 →</a>
+      <p className="mb-8 text-sm">전화번호는 준비 중입니다. 현재 양식은 미리보기이며 신청 내용이 전송되거나 접수되지 않습니다.</p>
+      <form id="consult-form" className="grid gap-5 border border-black/20 bg-white p-6" onSubmit={e=>{e.preventDefault();setApplication(true);}}>
+        <label className="font-bold">신청자 이름<input name="name" autoComplete="name" required maxLength={30} className="mt-2 block min-h-12 w-full border border-black/30 px-3 font-normal" onChange={()=>setApplication(false)}/></label>
+        <label className="font-bold">연락처<input name="phone" type="tel" autoComplete="tel" required pattern="[0-9+() -]{9,20}" placeholder="010-0000-0000" className="mt-2 block min-h-12 w-full border border-black/30 px-3 font-normal" onChange={()=>setApplication(false)}/></label>
+        <label className="font-bold">연락 가능한 시간<select name="contactTime" className="mt-2 block min-h-12 w-full border border-black/30 bg-white px-3 font-normal"><option>시간 무관</option><option>오전 9시~12시</option><option>오후 12시~6시</option><option>저녁 6시 이후</option></select></label>
+        <fieldset><legend className="mb-2 font-bold">상담 희망 항목</legend><div className="flex flex-wrap gap-4">{services.map(s=><label key={s.name} className="flex min-h-11 items-center gap-2"><input type="checkbox" name="service" value={s.name}/>{s.name}</label>)}</div></fieldset>
+        <button type="submit" className={rect+" min-h-14 bg-black text-base text-white"}>상담 신청 내용 확인 →</button>
+        <div role="status">{application && <p className="border-l-2 border-black bg-[#f4f3ef] p-4">입력 내용을 확인했습니다. 현재는 신청 양식 미리보기로, 상담 신청이 접수되지 않았습니다. 정식 접수는 연락처 연결 후 이용할 수 있습니다.</p>}</div>
+      </form></div>
+    </section>
     <footer className="flex flex-wrap justify-between gap-2 bg-[#191919] px-[8vw] py-9 text-sm text-white"><strong>다시, 집으로</strong><span>천안 · 퇴원 후 30일 생활 돌봄</span></footer>
   </main>;
 }
