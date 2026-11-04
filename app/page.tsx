@@ -129,8 +129,8 @@ export default function Page() {
 
     <motion.section {...reveal} id="care" className="d-gallery" aria-label="30일 돌봄 계획"><div className="d-tile">
       <p className={label}>CARE PLAN</p><h2 className="mb-5 text-[28px] font-bold leading-[1.3] tracking-[-.035em]">{typedLines("한 사람의 30일을,", "한 장의 계획으로.")}</h2><div id="plan-example" aria-live="polite"><p className="mb-2 text-sm font-bold">케어플랜 예시 · {services[tab].name}</p><p className="text-base leading-relaxed">{services[tab].plan}</p></div></div>
-      {services.map((s,i) => <button key={s.name} id={"service-"+i} type="button" aria-pressed={tab===i} aria-controls="plan-example" onClick={() => setTab(i)} className="d-tile group self-start text-left">
-        <span aria-hidden="true" className={"block aspect-[4/5] "+media} style={{backgroundImage:image(s.photo,720)}}/><strong className={"mt-[30px] block text-2xl "+(tab===i ? "underline underline-offset-4" : "")}>{s.name}</strong><span className="mt-2 block text-base">{s.name} 계획 보기 ↗</span>{tab===i && <span className="mt-3 block text-[15px] leading-relaxed min-[1025px]:hidden"><b>케어플랜 예시</b><br/>{s.plan}</span>}</button>)}
+      {services.map((s,i) => <a key={s.name} id={"service-"+i} href={"/services/"+["daily-living","accompaniment","family-updates"][i]+"/"} className="d-tile group self-start text-left">
+        <span aria-hidden="true" className={"block aspect-[4/5] "+media} style={{backgroundImage:image(s.photo,720)}}/><strong className={"mt-[30px] block text-2xl "+(tab===i ? "underline underline-offset-4" : "")}>{s.name}</strong><span className="mt-2 block text-base">{s.name} 계획 보기 ↗</span>{tab===i && <span className="mt-3 block text-[15px] leading-relaxed min-[1025px]:hidden"><b>케어플랜 예시</b><br/>{s.plan}</span>}</a>)}
     </motion.section>
 
     <motion.section {...reveal} id="report" className="d-split"><div className="min-[1025px]:pr-[8vw]"><div aria-hidden="true" className={"d-visual "+media} style={{backgroundImage:image(photos.note)}}/></div><div className="d-copy"><p className={label}>OUR SERVICE</p><h2 className={heading+" min-[1025px]:text-[56px]"}>{typedLines("누가, 어떻게 챙기는지", "먼저 보여드립니다.")}</h2>
