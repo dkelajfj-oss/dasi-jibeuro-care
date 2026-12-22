@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2E9">
+<title>다홈</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<div id="app" class="app">
+  <main id="main">
+
+    <!-- ============ 홈 ============ -->
+    <section class="tab-panel is-active" id="tab-home" data-panel="home" aria-labelledby="homeTitle">
+      <header class="home-header">
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 3.8 3.6 17.6c-1 .8-.4 2.4.9 2.4h3.7v12.4c0 1.8 1.4 3.2 3.2 3.2h17.2c1.8 0 3.2-1.4 3.2-3.2V20h3.7c1.3 0 1.9-1.6.9-2.4L20 3.8Z" fill="currentColor"/>
+              <path d="M20 27.6s-6.8-4.1-6.8-8.8c0-2.3 1.8-4.1 4-4.1 1.2 0 2.2.5 2.8 1.4.6-.9 1.6-1.4 2.8-1.4 2.2 0 4 1.8 4 4.1 0 4.7-6.8 8.8-6.8 8.8Z" fill="var(--bg)"/>
+            </svg>
+          </span>
+          <h1 class="brand-name" id="homeTitle">다홈</h1>
+        </div>
+        <button type="button" class="region-chip" id="regionChip" aria-haspopup="dialog" aria-label="지역 선택">
+          <svg class="glyph gf-15" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          <span class="js-region">천안시 서북구</span>
+          <svg class="glyph gf-13" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div class="header-actions">
+          <button type="button" class="admin-chip" id="adminOpenBtn" data-open-admin aria-haspopup="dialog" aria-controls="adminConsole" aria-label="관리자 콘솔 열기">관리자</button>
+          <button type="button" class="icon-btn" id="bellBtn" aria-label="알림 보기">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+            <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="icon-btn" id="homeSearchBtn" aria-label="매니저 검색">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-grid">
+        <!-- 히어로 -->
+        <section class="hero reveal" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span>천안 퇴원 후 단기 돌봄</p>
+            <h2 id="heroTitle">퇴원 후 첫 30일,<br>집에서도 안심하세요</h2>
+            <p class="hero-sub">퇴원 직후 일상으로 돌아가도록<br>전문 돌봄 매니저가 함께해요</p>
+            <button type="button" class="btn-primary hero-cta" id="heroCta">
+              <span>내일 바로 돌봄 찾기</span>
+              <svg class="glyph gf-18 cta-arrow" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </button>
+            <p class="cta-note">
+              <svg class="glyph gf-13" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+              신청하면 내일 오전 9시 전에 배정돼요
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="hero-svg" viewBox="0 0 230 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="106" y="10" width="112" height="112" rx="4" fill="#FBF5E8" stroke="#C9B69B" stroke-width="2"/>
+              <rect x="114" y="18" width="96" height="96" fill="#DFECE6"/>
+              <path d="M162 18v96M114 66h96" stroke="#C9B69B" stroke-width="2"/>
+              <path d="M122 36c12-10 26-10 36-1" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+              <path d="M93 6h20c0 36-4 66-13 92-5-28-8-60-7-92Z" fill="#EBDCC5" stroke="#C9B69B" stroke-width="1.5"/>
+              <path d="M216 6h-18c2 34 4 64 8 90 6-26 10-58 10-90Z" fill="#EBDCC5" stroke="#C9B69B" stroke-width="1.5"/>
+              <ellipse cx="120" cy="228" rx="92" ry="12" fill="#E4D5BD"/>
+              <path d="M30 208h30l-4-30H34l-4 30Z" fill="#D8B48B" stroke="#8A6A4B" stroke-width="1.6"/>
+              <path d="M45 178c-3-18-12-28-24-34M45 178c2-20 10-32 22-40M45 178c-1-14 2-26 1-38" stroke="#5C8462" stroke-width="2" stroke-linecap="round"/>
+              <path d="M20 144c-9 1-13 8-14 14 7 3 14 0 18-6 3-3 1-8-4-8ZM67 138c6-5 14-4 19 0-2 8-9 11-17 10-5-1-5-7-2-10ZM46 140c-4-6-2-14 3-18 5 4 6 11 2 17-1 2-4 2-5 1Z" fill="#6E9B77" stroke="#456B4F" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M45 162c-1-12 3-24 11-32" stroke="#456B4F" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M178 200v-46c0-10 6-16 16-16h20v62h-8v-46h-20v46h-8Z" fill="#EFE2CE" stroke="#C4B096" stroke-width="1.6"/>
+              <rect x="183" y="160" width="20" height="24" rx="5" fill="#F8F0E2" stroke="#C4B096" stroke-width="1.4"/>
+              <ellipse cx="82" cy="230" rx="30" ry="6" fill="#D9C8AE" opacity=".7"/>
+              <path d="M70 166 66 218h15l3-48Z" fill="#4F8262" stroke="#365640" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M84 166 83 218h15l1-52Z" fill="#46755A" stroke="#365640" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M65 218c0-3 3-5 8-5h8v9H65v-4ZM83 218c0-3 3-5 8-5h8v9H83v-4Z" fill="#F9F5ED" stroke="#365640" stroke-width="1.4"/>
+              <path d="M62 122c4-12 14-18 26-18 12 0 20 6 24 18l3 46H59l3-46Z" fill="#FAF6EE" stroke="#3E372E" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M76 106v20" stroke="#D8CBB6" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M79 94h14v14c0 4-14 4-14 0V94Z" fill="#EFC3A2" stroke="#3E372E" stroke-width="1.4"/>
+              <circle cx="86" cy="76" r="18" fill="#F5CEB0" stroke="#3E372E" stroke-width="1.7"/>
+              <path d="M68 78c-3-20 8-33 23-31 12 1 19 11 18 24-5-5-10-7-18-6-8 1-13 5-16 12-2 4-7 5-7 1Z" fill="#634432" stroke="#3E372E" stroke-width="1.6" stroke-linejoin="round"/>
+              <ellipse cx="107" cy="77" rx="6" ry="12" fill="#634432" stroke="#3E372E" stroke-width="1.5" transform="rotate(-10 107 77)"/>
+              <path d="M79 77c1.5-1.5 4-1.5 5 0M88 77c1.5-1.5 4-1.5 5 0" stroke="#3E372E" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="81.5" cy="79" r="1.5" fill="#3E372E"/><circle cx="90.5" cy="79" r="1.5" fill="#3E372E"/>
+              <path d="M82 86c2.5 2.5 6 2.5 8 0" stroke="#9B4E44" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="76" cy="83" r="2.6" fill="#EDA08F" opacity=".35"/><circle cx="95" cy="83" r="2.6" fill="#EDA08F" opacity=".35"/>
+              <path d="M111 112c8 5 12 16 10 28" stroke="#EFC3A2" stroke-width="8" stroke-linecap="round"/>
+              <path d="M65 114c-8 10-12 22-6 32 4 6 10 8 16 5" stroke="#F1C5A6" stroke-width="8.5" stroke-linecap="round"/>
+              <g transform="rotate(8 84 152)">
+                <rect x="72" y="132" width="27" height="38" rx="3" fill="#A9C1CE" stroke="#3E372E" stroke-width="1.6"/>
+                <rect x="79" y="127" width="13" height="7" rx="2" fill="#F2F0EA" stroke="#3E372E" stroke-width="1.4"/>
+                <path d="M77 143h17M77 150h17M77 157h11" stroke="#40535D" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <circle cx="78" cy="148" r="4" fill="#F1C5A6" stroke="#3E372E" stroke-width="1.3"/>
+              <ellipse cx="152" cy="230" rx="28" ry="6" fill="#D9C8AE" opacity=".7"/>
+              <path d="M137 214c0-3 3-5 8-5h7v10h-15v-5ZM152 214c0-3 3-5 8-5h7v10h-15v-5Z" fill="#6B4B36" stroke="#4B3425" stroke-width="1.4"/>
+              <path d="M136 170 133 215h15l3-45ZM150 170l2 45h15l-3-45Z" fill="#9A7E68" stroke="#5F4C3D" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M130 130c3-10 10-16 21-16 11 0 19 6 22 16l2 42h-48l3-42Z" fill="#D8B38A" stroke="#4B3F32" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M144 115l7 14 7-14c-4 3-10 3-14 0Z" fill="#FAF4E8" stroke="#4B3F32" stroke-width="1.3"/>
+              <path d="M151 129v36" stroke="#B9956D" stroke-width="1.4"/>
+              <circle cx="151" cy="142" r="1.4" fill="#6B5642"/><circle cx="151" cy="152" r="1.4" fill="#6B5642"/><circle cx="151" cy="162" r="1.4" fill="#6B5642"/>
+              <path d="M144 101h14v13c0 4-14 4-14 0v-13Z" fill="#EEC2A1" stroke="#4B3F32" stroke-width="1.4"/>
+              <circle cx="151" cy="85" r="16.5" fill="#F3CBA9" stroke="#4B3F32" stroke-width="1.7"/>
+              <path d="M134 87c-2-17 8-28 20-27 11 1 17 9 16 21-5-5-11-7-18-5-6 1-10 5-13 11-2 3-5 3-5 0Z" fill="#B9B3AA" stroke="#4B3F32" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="168" cy="74" r="8" fill="#B9B3AA" stroke="#4B3F32" stroke-width="1.5"/>
+              <path d="M141 74c2-3 5-4 8-3M154 71c3-1 6 0 8 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+              <path d="M144 87c1.5-1.5 4-1.5 5 0M153 87c1.5-1.5 4-1.5 5 0" stroke="#4B3F32" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="146.5" cy="89" r="1.4" fill="#4B3F32"/><circle cx="155.5" cy="89" r="1.4" fill="#4B3F32"/>
+              <path d="M147 95c2.5 2.3 5.5 2.3 8 0" stroke="#925046" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M142 82c1.5-.8 3-.8 4.5 0M156 82c1.5-.8 3-.8 4.5 0" stroke="#D0A98B" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M133 132c-6 10-8 20-5 30" stroke="#F0C6A6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M173 132c8 8 10 20 6 32" stroke="#F0C6A6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M177 162c4-2 5-8 0-9-3-1-5 2-4 5" stroke="#7C5E45" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M174 160 180 227" stroke="#7C5E45" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 빠른 메뉴 -->
+        <nav class="quick-grid reveal" aria-label="빠른 메뉴">
+          <button type="button" class="quick-card" data-quick="hospital">
+            <span class="quick-ic" aria-hidden="true">
+              <svg viewBox="0 0 56 56">
+                <path d="M8 47c1-9 7-13 14-13s13 4 14 13" fill="#EAF3F1" stroke="#37544B" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="22" cy="20" r="8.5" fill="#F6D3B8" stroke="#37544B" stroke-width="1.8"/>
+                <path d="M13.5 20c0-7 4-11 9-11 6 0 9 4 8.5 10-2-3-4-4-8-4-4 0-7 2-9.5 5Z" fill="#42564F"/>
+                <path d="M15 43c0-7 3-11 7-11s7 4 7 11" fill="#FDFBF6" stroke="#37544B" stroke-width="1.8" transform="translate(0 -1)"/>
+                <path d="M19 35c0 4 1 6 3 7" stroke="#4F8F88" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M34 48c1-7 5-10 10-10s9 3 10 10" fill="#EAD8BF" stroke="#37544B" stroke-width="1.8"/>
+                <circle cx="44" cy="27" r="7" fill="#F4CCAD" stroke="#37544B" stroke-width="1.8"/>
+                <path d="M37 27c0-5 3-8 7-8 5 0 7 3 7 8-2-2-4-3-7-3-3 0-5 1-7 3Z" fill="#B9B4AB" stroke="#37544B" stroke-width="1.5"/>
+                <circle cx="48" cy="21" r="3" fill="#B9B4AB" stroke="#37544B" stroke-width="1.5"/>
+                <path d="M41.5 28h.1M46.5 28h.1" stroke="#37544B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M42.5 31c1 1 2.5 1 3.5 0" stroke="#8A4D45" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M46 7v8M42 11h8" stroke="#D45345" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="quick-txt"><strong>외래 병원 동행</strong><small>(3시간~)</small></span>
+          </button>
+          <button type="button" class="quick-card" data-quick="meal">
+            <span class="quick-ic" aria-hidden="true">
+              <svg viewBox="0 0 56 56">
+                <path d="M8 28 24 14l13 11" fill="none" stroke="#37544B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 27v17h21V27" fill="#F6E9D3" stroke="#37544B" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M19 44V34h8v10" fill="#E8D9C2" stroke="#37544B" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M28 33c0-2 2-2 2-5M34 33c0-2 2-2 2-5" stroke="#B5A48A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path d="M22 34c0-4 4-7 10-7s10 3 10 7c0 4-4 6-10 6s-10-2-10-6Z" fill="#FDF9F0" stroke="#37544B" stroke-width="1.8"/>
+                <path d="M22 34h20" stroke="#37544B" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M47 22v22" stroke="#37544B" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M47 22c3 2 3 5 0 6" stroke="#37544B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="quick-txt"><strong>식사·생활 돌봄</strong><small>(1회~)</small></span>
+          </button>
+          <button type="button" class="quick-card" data-quick="care30">
+            <span class="quick-ic" aria-hidden="true">
+              <svg viewBox="0 0 56 56">
+                <path d="M9 29 27 12l18 17" fill="none" stroke="#37544B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 27v18h26V27" fill="#F6E9D3" stroke="#37544B" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M28 42s-7-4.2-7-9.4c0-2.4 1.9-4.3 4.2-4.3 1.2 0 2.2.5 2.8 1.4.7-.9 1.7-1.4 2.8-1.4 2.3 0 4.2 1.9 4.2 4.3 0 5.2-7 9.4-7 9.4Z" fill="#2E6B4D"/>
+                <circle cx="43" cy="39" r="8" fill="#2E6B4D" stroke="#FBF7EF" stroke-width="2"/>
+                <path d="m39.5 39 2.2 2.2 4-4.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </span>
+            <span class="quick-txt"><strong>퇴원 후 30일 케어</strong><small>집중 회복 관리</small></span>
+          </button>
+          <button type="button" class="quick-card" data-quick="report">
+            <span class="quick-ic" aria-hidden="true">
+              <svg viewBox="0 0 56 56">
+                <rect x="12" y="10" width="27" height="35" rx="4" fill="#FBF5E9" stroke="#37544B" stroke-width="1.8"/>
+                <rect x="20" y="7" width="11" height="6" rx="2" fill="#D9C9AE" stroke="#37544B" stroke-width="1.6"/>
+                <path d="m17 23 1.8 1.8 3.2-3.6M17 31l1.8 1.8 3.2-3.6M17 39l1.8 1.8 3.2-3.6" stroke="#4B8665" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M26 24h8M26 32h8M26 40h5" stroke="#8B8377" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M44 35c-4-2.5-6.5 1-4.5 3.5L44 43l4.5-4.5c2-2.5-.5-6-4.5-3.5Z" fill="#E2A08E" stroke="#8E4B44" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="quick-txt"><strong>가족 안심 리포트</strong><small>하루 돌봄 일지</small></span>
+          </button>
+        </nav>
+
+        <!-- 빠른 랜덤 배정 (홈) -->
+        <section class="random-home reveal" aria-labelledby="randomHomeTitle">
+          <div class="random-top">
+            <div class="random-badge-row">
+              <span class="random-pill">⚡ 빠른 랜덤 배정</span>
+              <span class="discount-pill">15% 할인</span>
+            </div>
+            <h2 id="randomHomeTitle">매니저를 고를 시간이 없어도,<br>가장 빠르게 배정해 드려요</h2>
+            <p class="random-desc">10단계 신원·건강 인증을 마친 매니저 중 일정이 맞는 분을 빠르게 배정해 드려요.</p>
+          </div>
+          <div class="random-bottom">
+            <div class="random-price-preview">
+              <span class="rp-label">외래 동행 3시간 기준</span>
+              <span class="rp-values"><s>54,000원</s><span class="rp-arrow" aria-hidden="true">→</span><strong>45,900원</strong></span>
+            </div>
+            <button type="button" class="btn-random-cta" data-open-random="home">
+              <span>15% 할인으로 빠르게 배정받기</span>
+              <svg class="glyph gf-18 cta-arrow" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+            </button>
+            <p class="cta-note cta-note--light">
+              <svg class="glyph gf-13" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+              지금 신청하면 내일 오전 9시 전에 배정돼요
+            </p>
+          </div>
+          <span class="random-grain" aria-hidden="true"></span>
+        </section>
+
+        <!-- 안심 배너 -->
+        <button type="button" class="trust-banner reveal" id="trustBanner">
+          <span class="trust-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.3 4.4 5.4v6.2c0 4.7 3.2 8.4 7.6 10 4.4-1.6 7.6-5.3 7.6-10V5.4L12 2.3Z" fill="#2C664B"/>
+              <path d="m8.6 11.8 2.3 2.3 4.5-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="trust-text">
+            <strong>10단계 신원·건강 인증 · 배상책임보험 가입</strong>
+            <small>인증 내역 확인하기</small>
+          </span>
+          <svg class="glyph gf-16 trust-arrow" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+
+        <!-- 지표 -->
+        <section class="proof-strip reveal" aria-label="다홈 돌봄 지표">
+          <div class="proof-item">
+            <strong><span data-count="4.9" data-decimals="1">4.9</span></strong>
+            <span>가족 만족도</span>
+          </div>
+          <div class="proof-item">
+            <strong><span data-count="286">0</span><small>건</small></strong>
+            <span>누적 이용 후기</span>
+          </div>
+          <div class="proof-item">
+            <strong><span data-count="8">0</span><small>분</small></strong>
+            <span>평균 배정 시간</span>
+          </div>
+          <div class="proof-item">
+            <strong>100<small>%</small></strong>
+            <span>10단계 인증 매니저</span>
+          </div>
+        </section>
+
+        <!-- 후기 -->
+        <section class="reviews-section reveal" aria-labelledby="reviewsTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">천안 가정의 이야기</p>
+              <h2 id="reviewsTitle">실제 이용 가족 후기</h2>
+            </div>
+            <span class="rating-summary">
+              <svg class="glyph gf-14 rating-star" aria-hidden="true"><use href="#glyph-star"></use></svg>
+              4.9 / 5.0
+            </span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+
+        <!-- 에디토리얼 푸터 -->
+        <footer class="site-footer reveal" aria-labelledby="footerTitle">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <p class="footer-eyebrow">천안 퇴원 후 단기 돌봄</p>
+              <h2 id="footerTitle" class="footer-wordmark">다홈</h2>
+              <p class="footer-statement">퇴원 후 첫 30일이,<br>집처럼 편안하도록.</p>
+            </div>
+            <div class="footer-cols">
+              <div class="footer-col">
+                <h3>10단계 검증 약속</h3>
+                <p>실명·이력·자격·건강·교육까지<br>10단계를 모두 통과한 매니저만 연결해 드려요.</p>
+                <button type="button" class="footer-link" data-open-trust>
+                  인증 기준 자세히 보기
+                  <svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+                </button>
+              </div>
+              <div class="footer-col">
+                <h3>천안 돌봄 가능 지역</h3>
+                <p>서북구 · 동남구 · 불당동 · 신부동 · 쌍용동<br>단국대병원 · 순천향대병원 · 천안충무병원</p>
+              </div>
+              <div class="footer-col">
+                <h3>안심 보장 · 고객센터</h3>
+                <p>배상책임보험 가입 매니저 100%<br>상담 07:00 – 22:00 · 연중무휴</p>
+                <button type="button" class="footer-link" data-open-notice>
+                  이용 안내 보기
+                  <svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+                </button>
+                <button type="button" class="footer-link footer-admin-link" data-open-admin>
+                  관리자 콘솔 열기
+                  <svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 다홈 · 천안시 돌봄 매칭</span>
+            <span class="footer-region"><span class="js-region">천안시 서북구</span> 기준으로 보고 있어요</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ============ 매니저 찾기 ============ -->
+    <section class="tab-panel" id="tab-managers" data-panel="managers" aria-labelledby="managersTitle" hidden>
+      <header class="page-header">
+        <button type="button" class="icon-btn" id="mgrBackBtn" aria-label="홈으로 돌아가기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg>
+        </button>
+        <h1 id="managersTitle">천안 돌봄 매니저</h1>
+        <button type="button" class="header-text-btn" id="mgrResetBtn">
+          <svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+          초기화
+        </button>
+      </header>
+
+      <div class="search-box">
+        <svg class="glyph gf-18" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input type="search" id="mgrSearch" placeholder="매니저 이름 · 병원 · 지역 검색" aria-label="매니저 검색" autocomplete="off">
+        <button type="button" class="search-clear" id="mgrSearchClear" aria-label="검색어 지우기" hidden>
+          <svg class="glyph gf-16" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <!-- 빠른 랜덤 배정 배너 -->
+      <section class="random-banner reveal" aria-labelledby="randomMgrTitle">
+        <div class="random-badge-row">
+          <span class="random-pill">⚡ 빠른 랜덤 배정</span>
+          <span class="discount-pill">15% 할인</span>
+        </div>
+        <div class="random-banner-main">
+          <div>
+            <h2 id="randomMgrTitle">매니저 고르기 번거로우세요?</h2>
+            <p>10단계 신원·건강 인증을 마친 매니저 중 일정이 맞는 분을 빠르게 배정해 드려요.</p>
+          </div>
+          <div class="random-preview">
+            <span class="rp-label">외래 동행 3시간 기준</span>
+            <span class="rp-values"><s>54,000원</s><span class="rp-arrow" aria-hidden="true">→</span><strong>45,900원</strong></span>
+          </div>
+        </div>
+        <button type="button" class="btn-random-cta btn-random-cta--sm" data-open-random="managers">
+          <span>15% 할인으로 빠르게 배정받기</span>
+          <svg class="glyph gf-18 cta-arrow" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+        </button>
+        <p class="cta-note cta-note--light">
+          <svg class="glyph gf-13" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+          지금 신청하면 내일 오전 9시 전에 배정돼요
+        </p>
+        <span class="random-grain" aria-hidden="true"></span>
+      </section>
+
+      <div class="filter-scroll" role="group" aria-label="매니저 필터">
+        <button type="button" class="filter-chip" data-filter="tomorrowAm" aria-pressed="false">내일 오전 가능</button>
+        <button type="button" class="filter-chip" data-filter="hospital" aria-pressed="false">병원 동행</button>
+        <button type="button" class="filter-chip" data-filter="meal" aria-pressed="false">식사·복약</button>
+        <button type="button" class="filter-chip" data-filter="care30" aria-pressed="false">30일 케어</button>
+        <button type="button" class="filter-chip" data-filter="verified" aria-pressed="false">신원 인증</button>
+      </div>
+
+      <div class="result-bar">
+        <p id="mgrCount" aria-live="polite"></p>
+        <button type="button" class="sort-btn" id="sortBtn" aria-label="정렬 방식 변경">
+          <span id="sortLabel">추천순</span>
+          <svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+      </div>
+
+      <div class="manager-grid" id="mgrList"></div>
+      <div class="empty-state" id="mgrEmpty" hidden>
+        <svg viewBox="0 0 64 64" class="empty-art" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#F0EADC"/>
+          <path d="M20 44c1-8 5-12 12-12s11 4 12 12" fill="#E7EFE8" stroke="#4D6B5B" stroke-width="2"/>
+          <circle cx="32" cy="24" r="8" fill="#F4D1B5" stroke="#4D6B5B" stroke-width="2"/>
+          <path d="M24 24c0-6 3-10 8-10s8 4 8 10c-3-3-5-4-8-4s-5 1-8 4Z" fill="#9A9288"/>
+          <path d="m46 16 4 4M50 16l-4 4" stroke="#9B7A46" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>조건에 맞는 매니저가 없어요</h3>
+        <p>필터를 풀거나 빠른 랜덤 배정으로<br>가능한 매니저를 찾아보세요.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-soft" id="emptyResetBtn">필터 초기화</button>
+          <button type="button" class="btn-primary" data-open-random="empty">⚡ 랜덤 배정 15% 할인</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 안심 리포트 ============ -->
+    <section class="tab-panel" id="tab-report" data-panel="report" aria-labelledby="reportTitle" hidden>
+      <header class="page-header page-header--plain">
+        <div>
+          <h1 id="reportTitle">안심 리포트</h1>
+          <p class="page-sub"><span class="js-region">천안시 서북구</span> · 어머니 돌봄 일지</p>
+        </div>
+        <span class="elder-chip">
+          <svg class="glyph gf-15" aria-hidden="true"><use href="#glyph-user"></use></svg>
+          어머니 · 78세
+        </span>
+      </header>
+
+      <div class="date-strip" id="reportDates" role="tablist" aria-label="리포트 날짜"></div>
+
+      <!-- 카카오톡 알림톡 -->
+      <section class="kakao-card reveal" aria-labelledby="kakaoTitle">
+        <div class="kakao-card__head">
+          <div class="kakao-card__copy">
+            <p class="kakao-kicker">카카오톡 알림톡</p>
+            <h2 id="kakaoTitle">돌봄 소식을 카톡으로 받아보세요</h2>
+            <p class="kakao-desc">매니저가 방문할 때부터 돌봄이 끝나고 안심 리포트가 도착할 때까지, 보호자 카카오톡으로 바로 받아볼 수 있어요.</p>
+          </div>
+          <button type="button" class="btn-soft kakao-preview-btn" id="kakaoPreviewToggle" aria-expanded="false" aria-controls="kakaoPreview">
+            <svg class="glyph gf-16" aria-hidden="true"><use href="#glyph-info"></use></svg>
+            <span id="kakaoPreviewToggleLabel">카톡 알림톡 미리보기</span>
+          </button>
+        </div>
+        <div class="kakao-preview" id="kakaoPreview" hidden>
+          <div class="kakao-preview__top">
+            <p class="kakao-preview-title">카톡 알림톡 미리보기</p>
+            <div class="kakao-tabs" role="tablist" aria-label="알림톡 시점 미리보기">
+              <button type="button" class="kakao-tab" role="tab" aria-selected="false" data-kakao-view="start">방문 시작</button>
+              <button type="button" class="kakao-tab is-active" role="tab" aria-selected="true" data-kakao-view="done">돌봄 완료</button>
+              <button type="button" class="kakao-tab" role="tab" aria-selected="false" data-kakao-view="report">리포트 도착</button>
+            </div>
+          </div>
+          <div id="kakaoWindow"></div>
+          <div class="kakao-actions">
+            <button type="button" class="btn-soft kakao-send-btn" id="kakaoSendTest">
+              <svg class="glyph gf-16" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+              <span>내 카톡으로 테스트 발송</span>
+            </button>
+            <p class="kakao-send-status" id="kakaoSendStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="report-grid">
+        <div class="report-main">
+          <section class="report-summary" id="reportSummary" aria-label="오늘의 돌봄 요약"></section>
+          <section class="photo-card reveal" aria-labelledby="photoCardTitle">
+            <div class="section-head">
+              <h2 id="photoCardTitle">오늘의 현장 사진</h2>
+              <span class="photo-count" id="photoCount"></span>
+            </div>
+            <div class="photo-grid" id="photoGrid"></div>
+            <p class="photo-hint" id="photoHint">매니저가 돌봄 중에 찍어 올린 사진이에요. 사진을 누르면 크게 볼 수 있어요.</p>
+            <input type="file" id="guardianPhotoInput" class="sr-only" accept="image/*" aria-label="보호자가 찍은 사진 고르기">
+          </section>
+          <section class="timeline-card" aria-labelledby="timelineTitle">
+            <div class="section-head">
+              <h2 id="timelineTitle">돌봄 타임라인</h2>
+              <span class="check-progress" id="checkProgress"></span>
+            </div>
+            <ol class="timeline" id="reportTimeline"></ol>
+          </section>
+        </div>
+
+        <aside class="reply-card" aria-labelledby="replyTitle">
+          <div class="section-head">
+            <h2 id="replyTitle">매니저에게 답장</h2>
+            <span class="reply-status" id="replyStatus"></span>
+          </div>
+          <div class="manager-note" id="managerNote"></div>
+          <div class="saved-reply" id="replySaved" hidden></div>
+          <div id="replyComposer">
+            <div class="quick-replies" id="quickReplies"></div>
+            <label class="sr-only" for="replyInput">보호자 답장</label>
+            <textarea class="text-area" id="replyInput" rows="3" placeholder="매니저에게 전할 말을 적어주세요"></textarea>
+            <button type="button" class="btn-primary btn-full" id="replySendBtn">답장 보내기</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 내 신청 ============ -->
+    <section class="tab-panel" id="tab-apps" data-panel="apps" aria-labelledby="appsTitle" hidden>
+      <header class="page-header page-header--plain">
+        <div>
+          <h1 id="appsTitle">내 신청</h1>
+          <p class="page-sub">신청한 돌봄과 어르신 케어 수첩을 한곳에서 확인해요</p>
+        </div>
+        <span class="count-chip" id="appsCountChip">0건</span>
+      </header>
+
+      <div class="apps-layout">
+        <section aria-labelledby="appsListTitle">
+          <div class="section-head">
+            <h2 id="appsListTitle">돌봄 신청 내역</h2>
+          </div>
+          <div id="appsList" class="apps-list"></div>
+          <div id="appsEmpty" class="empty-state apps-empty" hidden>
+            <svg viewBox="0 0 64 64" class="empty-art" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#F0EADC"/>
+              <rect x="17" y="15" width="30" height="38" rx="5" fill="#FBF6EC" stroke="#4D6B5B" stroke-width="2"/>
+              <path d="M25 12h14v7H25z" fill="#D9C9AE" stroke="#4D6B5B" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m23 29 2.2 2.2 4-4.4M23 37l2.2 2.2 4-4.4M23 45l2.2 2.2 4-4.4" stroke="#3F7A5A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 30h7M34 38h7M34 46h4" stroke="#9A9182" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>아직 신청한 돌봄이 없어요</h3>
+            <p>내일 바로 필요한 돌봄이 있다면<br>인증 매니저를 찾아 신청해 보세요.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-soft" id="emptyAppsMgrBtn">매니저 찾기</button>
+              <button type="button" class="btn-primary" data-open-random="apps">⚡ 빠른 랜덤 배정 15% 할인</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="apps-side">
+        <section class="care-memo-card" id="careNotebook" aria-labelledby="memoTitle">
+          <div class="nb-head">
+            <div class="nb-head__title">
+              <h2 id="memoTitle">어르신 케어 수첩</h2>
+              <span class="regular-badge" id="notebookBadge">누적 이용 0회 · 첫 돌봄 준비</span>
+            </div>
+            <span class="memo-saved" id="memoSaved" hidden>저장됨</span>
+          </div>
+          <p class="memo-desc">호텔 컨시어지처럼 어르신의 취향과 주의할 점을 기억해 두면, 새 매니저가 배정될 때마다 자동으로 이어서 전달돼요.</p>
+
+          <div class="nb-mode-tabs" role="tablist" aria-label="관리자 · 매니저 인수인계 보기">
+            <button type="button" class="nb-mode-tab is-active" role="tab" id="nbTabNotebook" aria-selected="true" aria-controls="nbPanelNotebook" data-nb-mode="notebook">케어 수첩</button>
+            <button type="button" class="nb-mode-tab" role="tab" id="nbTabAdmin" aria-selected="false" aria-controls="nbPanelAdmin" data-nb-mode="admin">관리자 · 매니저 인수인계 보기</button>
+          </div>
+
+          <div class="nb-panel" id="nbPanelNotebook" role="tabpanel" aria-labelledby="nbTabNotebook">
+            <div class="nb-groups" id="nbGroups"></div>
+            <div class="nb-add">
+              <p class="field-label" id="nbAddLabel">새 기억 추가</p>
+              <div class="nb-cat-row" id="nbCatRow" role="radiogroup" aria-label="기억 카테고리">
+                <button type="button" class="nb-cat-chip is-selected" role="radio" aria-checked="true" data-nb-cat="meal">식사/음료</button>
+                <button type="button" class="nb-cat-chip" role="radio" aria-checked="false" data-nb-cat="walk">이동/보행</button>
+                <button type="button" class="nb-cat-chip" role="radio" aria-checked="false" data-nb-cat="med">병원/복약</button>
+                <button type="button" class="nb-cat-chip" role="radio" aria-checked="false" data-nb-cat="talk">성향/대화</button>
+              </div>
+              <div class="nb-add-row">
+                <label class="sr-only" for="nbAddInput">기억할 내용</label>
+                <input class="text-input" id="nbAddInput" type="text" placeholder="예: 따뜻한 미역국을 잘 드셨어요" maxlength="80" autocomplete="off">
+                <button type="button" class="btn-primary nb-add-btn" id="nbAddBtn">기억 추가</button>
+              </div>
+              <div class="memo-chips nb-quick" aria-label="자주 쓰는 기억">
+                <button type="button" class="memo-chip" data-nb-quick="med|혈압약 아침 식후 복용">혈압약 아침 식후 복용</button>
+                <button type="button" class="memo-chip" data-nb-quick="walk|계단 이동 시 부축 필요">계단 이동 시 부축 필요</button>
+                <button type="button" class="memo-chip" data-nb-quick="talk|보청기 착용 중">보청기 착용 중</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="nb-panel" id="nbPanelAdmin" role="tabpanel" aria-labelledby="nbTabAdmin" hidden>
+            <div class="handover-pin-banner" id="handoverPinBanner" hidden>
+              <span class="hp-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M15.5 3.5 20.5 8.5 18.6 10.4 17.4 9.2 13.2 13.4 14.2 17 12.5 18.7 8.3 14.5 3.8 19 3.2 18.4 7.7 13.9 3.5 9.7 5.2 8 8.8 9 13 4.8 11.8 3.6 13.7 1.7Z" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <strong>고정된 중요 인수인계</strong>
+                <span id="handoverPinText">새 매니저 배정 시 이 수첩을 가장 먼저 확인해요</span>
+              </div>
+            </div>
+
+            <section class="admin-block" aria-labelledby="adminElderTitle">
+              <h3 class="admin-block__title" id="adminElderTitle">어르신 기본 정보 · 선호 태그</h3>
+              <div class="admin-elder-row">
+                <span class="admin-elder-avatar" aria-hidden="true">어</span>
+                <div class="admin-elder-info">
+                  <strong>어머니 · 78세</strong>
+                  <span><span class="js-region">천안시 서북구</span> · <span id="adminVisitCount">누적 이용 0회</span></span>
+                </div>
+              </div>
+              <div class="pref-tags" id="adminPrefTags" aria-label="선호 태그"></div>
+              <div class="admin-cat-summary" id="adminCatSummary" aria-label="카테고리별 기억 건수"></div>
+            </section>
+
+            <div class="handover-pin-row">
+              <div class="handover-pin-text">
+                <strong>고정(Pin) 중요 인수인계</strong>
+                <span>켜 두면 배정 매니저에게 이 수첩을 맨 먼저 보여드려요</span>
+              </div>
+              <button type="button" class="toggle-switch" id="handoverPinToggle" role="switch" aria-checked="false" aria-label="고정(Pin) 중요 인수인계"><span class="toggle-knob" aria-hidden="true"></span></button>
+            </div>
+
+            <section class="admin-block" aria-labelledby="adminMemoTitle">
+              <h3 class="admin-block__title" id="adminMemoTitle">관리자 내부 메모</h3>
+              <label class="field-label" for="adminMemoInput">새 매니저 배정 시 꼭 전달할 내용</label>
+              <textarea class="text-area" id="adminMemoInput" rows="3" placeholder="예: 낯선 사람을 조심하시니 문을 열고 먼저 웃으며 인사해 주세요" maxlength="300"></textarea>
+              <button type="button" class="btn-primary btn-full admin-memo-add" id="adminMemoAddBtn">인수인계 메모 저장</button>
+              <p class="admin-memo-empty" id="adminMemoEmpty">아직 작성한 인수인계 메모가 없어요.</p>
+              <div class="admin-memo-list" id="adminMemoList" role="list"></div>
+            </section>
+
+            <section class="admin-block" aria-labelledby="adminBasicTitle">
+              <h3 class="admin-block__title" id="adminBasicTitle">기본 메모</h3>
+              <label class="field-label" for="memoHospital">자주 가는 병원</label>
+              <input class="text-input" id="memoHospital" type="text" placeholder="예: 단국대병원 정형외과" maxlength="60" autocomplete="off">
+              <label class="field-label" for="memoNotes">주의사항 · 요청사항</label>
+              <textarea class="text-area" id="memoNotes" rows="3" placeholder="예: 혈압약 아침 식후 복용, 계단 이동 시 부축 필요" maxlength="400"></textarea>
+              <button type="button" class="btn-soft btn-full admin-basic-save" id="memoSaveBtn">기본 메모 저장</button>
+            </section>
+          </div>
+        </section>
+
+        <!-- 카카오톡 돌봄 현황 수신 설정 -->
+        <section class="kakao-settings-card" aria-labelledby="kakaoSettingsTitle">
+          <div class="section-head">
+            <h2 id="kakaoSettingsTitle">카카오톡 돌봄 현황 받기</h2>
+            <span class="memo-saved" id="kakaoSettingsSaved" hidden>저장됨</span>
+          </div>
+          <p class="memo-desc">보호자 휴대폰으로 돌봄 현황을 카카오톡 알림톡으로 보내드려요.</p>
+          <label class="field-label" for="kakaoPhone">보호자 휴대폰 번호</label>
+          <input class="text-input" id="kakaoPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="off">
+          <div class="kakao-toggle-list">
+            <div class="kakao-toggle-row">
+              <div class="kakao-toggle-text">
+                <strong>매니저 방문·귀가 알림</strong>
+                <span>매니저가 방문하고 귀가할 때 알려드려요</span>
+              </div>
+              <button type="button" class="toggle-switch is-on" role="switch" aria-checked="true" data-kakao-alert="visit" aria-label="매니저 방문·귀가 알림"><span class="toggle-knob" aria-hidden="true"></span></button>
+            </div>
+            <div class="kakao-toggle-row">
+              <div class="kakao-toggle-text">
+                <strong>식사·복약 체크 알림</strong>
+                <span>식사량과 약 드셨는지 확인할 때마다 알려드려요</span>
+              </div>
+              <button type="button" class="toggle-switch is-on" role="switch" aria-checked="true" data-kakao-alert="meal" aria-label="식사·복약 체크 알림"><span class="toggle-knob" aria-hidden="true"></span></button>
+            </div>
+            <div class="kakao-toggle-row">
+              <div class="kakao-toggle-text">
+                <strong>돌봄 현장 사진 함께 받기</strong>
+                <span>식사·외래 동행·복약 사진을 카톡으로 함께 보내드려요</span>
+              </div>
+              <button type="button" class="toggle-switch is-on" role="switch" aria-checked="true" data-kakao-alert="photo" aria-label="돌봄 현장 사진 함께 받기"><span class="toggle-knob" aria-hidden="true"></span></button>
+            </div>
+            <div class="kakao-toggle-row">
+              <div class="kakao-toggle-text">
+                <strong>돌봄 완료 안심 리포트</strong>
+                <span>돌봄이 끝나면 안심 리포트를 보내드려요</span>
+              </div>
+              <button type="button" class="toggle-switch is-on" role="switch" aria-checked="true" data-kakao-alert="report" aria-label="돌봄 완료 안심 리포트"><span class="toggle-knob" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p class="kakao-notice">실제 서비스에서는 카카오 비즈니스 채널 알림톡으로 자동으로 보내드려요.</p>
+        </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 4탭 바 -->
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <button type="button" class="tab-btn is-active" data-tab-target="home" aria-current="page">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <svg class="glyph tab-ic" aria-hidden="true"><use href="#glyph-home"></use></svg>
+      <span class="tab-label">홈</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab-target="managers">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <svg class="glyph tab-ic" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <span class="tab-label">매니저 찾기</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab-target="report">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <svg class="glyph tab-ic" aria-hidden="true"><use href="#glyph-list"></use></svg>
+      <span class="tab-label">안심 리포트</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab-target="apps">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <span class="tab-ic-wrap">
+        <svg class="glyph tab-ic" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+        <span class="tab-badge" id="tabBadge" hidden>0</span>
+      </span>
+      <span class="tab-label">내 신청</span>
+    </button>
+  </nav>
+</div>
+
+<div id="photoViewer" class="photo-viewer" role="dialog" aria-modal="true" aria-labelledby="photoViewerCaption" hidden>
+  <div class="photo-viewer__bar">
+    <span class="photo-viewer__count" id="photoViewerCount"></span>
+    <button type="button" class="photo-viewer__close" id="photoViewerClose" aria-label="사진 닫기">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="photo-viewer__stage">
+    <button type="button" class="photo-viewer__nav photo-viewer__prev" id="photoViewerPrev" aria-label="이전 사진">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img class="photo-viewer__img" id="photoViewerImg" alt="">
+    <button type="button" class="photo-viewer__nav photo-viewer__next" id="photoViewerNext" aria-label="다음 사진">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="photo-viewer__foot">
+    <span class="photo-viewer__badge" id="photoViewerBadge"></span>
+    <strong class="photo-viewer__caption" id="photoViewerCaption"></strong>
+    <span class="photo-viewer__meta" id="photoViewerMeta"></span>
+  </div>
+</div>
+
+<!-- ============ 운영 관리자 콘솔 (독립 전체화면 오버레이) ============ -->
+<div id="adminConsole" class="admin-console" role="dialog" aria-modal="true" aria-labelledby="adminConsoleTitle" hidden>
+  <header class="admin-topbar">
+    <div class="admin-topbar__inner">
+      <button type="button" class="admin-back-btn" id="adminCloseBtn">
+        <svg class="glyph gf-16" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg>
+        <span>보호자 화면으로 돌아가기</span>
+      </button>
+      <span class="admin-mode-pill">관리자 모드</span>
+    </div>
+  </header>
+  <div class="admin-inner">
+    <div class="admin-heading">
+      <h1 id="adminConsoleTitle">다홈 운영 관리자 콘솔</h1>
+      <p class="admin-lead">오늘의 배정과 신청, 단골 고객 케어 수첩, 카카오톡 알림톡 발송 현황을 한곳에서 관리해요.</p>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="관리자 콘솔 메뉴">
+      <button type="button" class="admin-tab is-active" role="tab" id="adminTabAssign" aria-selected="true" aria-controls="adminPanelAssign" data-admin-tab="assign">
+        <span class="admin-tab__num">①</span><span>오늘 배정<br>· 신청 관리</span>
+      </button>
+      <button type="button" class="admin-tab" role="tab" id="adminTabCrm" aria-selected="false" aria-controls="adminPanelCrm" data-admin-tab="crm">
+        <span class="admin-tab__num">②</span><span>단골 고객<br>케어 수첩 CRM</span>
+      </button>
+      <button type="button" class="admin-tab" role="tab" id="adminTabKakao" aria-selected="false" aria-controls="adminPanelKakao" data-admin-tab="kakao">
+        <span class="admin-tab__num">③</span><span>카톡 알림톡<br>발송 현황</span>
+      </button>
+    </div>
+
+    <section class="admin-panel" id="adminPanelAssign" role="tabpanel" aria-labelledby="adminTabAssign" data-admin-panel="assign">
+      <p class="admin-hint"><svg class="glyph gf-14" aria-hidden="true"><use href="#glyph-info"></use></svg><span>실제 신청 내역과 샘플 고객 2건을 함께 보여드려요. ⚡ 빠른 랜덤 배정 건은 배정 매니저를 확정·변경하고, 진행 상태를 <strong>배정 대기 → 매니저 확정 → 돌봄 완료</strong> 순서로 바꿀 수 있어요.</span></p>
+      <div class="admin-stats" id="adminAssignStats" aria-label="배정 현황 요약"></div>
+      <div class="admin-assign-list" id="adminAssignList"></div>
+    </section>
+
+    <section class="admin-panel" id="adminPanelCrm" role="tabpanel" aria-labelledby="adminTabCrm" data-admin-panel="crm" hidden>
+      <div class="admin-crm-layout">
+        <div class="admin-crm-list" id="adminCrmList" aria-label="고객 어르신 목록"></div>
+        <div class="admin-crm-detail" id="adminCrmDetail"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanelKakao" role="tabpanel" aria-labelledby="adminTabKakao" data-admin-panel="kakao" hidden>
+      <div id="adminKakaoSummary"></div>
+      <div class="admin-kk-logs" id="adminKakaoLogs"></div>
+    </section>
+  </div>
+</div>
+
+<div id="sheetRoot"></div>
+<div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
