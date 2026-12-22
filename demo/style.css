@@ -2080,6 +2080,16 @@ html.js-ready .reveal.in-view { opacity: 1; transform: none; }
   .admin-chip { padding: 0 8px; font-size: 11.5px; margin-right: 0; }
 }
 
+@media (max-width: 359px) {
+  .home-header { gap: 3px; }
+  .brand-group { gap: 3px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-name { font-size: 19px; }
+  .region-chip { padding: 0 4px; gap: 1px; }
+  .header-actions .icon-btn { width: 36px; }
+  .admin-chip { padding: 0 5px; }
+}
+
 body.admin-open { overflow: hidden; }
 .admin-console {
   position: fixed; inset: 0; z-index: 950;
