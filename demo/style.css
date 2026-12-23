@@ -1569,7 +1569,6 @@ html.js-ready .reveal.in-view { opacity: 1; transform: none; }
 }
 .pay-method-logo--toss { background: #3182F6; color: #fff; }
 .pay-method-logo--card { background: var(--pine-soft); color: var(--pine-deep); }
-.pay-method-logo--cash { background: var(--gold-soft); color: var(--gold-ink); }
 .pay-method-logo svg { width: 21px; height: 21px; display: block; }
 .pay-submit-btn { padding: 10px 14px; line-height: 1.25; }
 .pay-submit-btn span { text-align: center; }

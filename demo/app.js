@@ -237,7 +237,7 @@
 
   var NOTICE_ITEMS = [
     { icon: 'clock', title: '상담 · 이용 시간', text: '상담은 매일 07:00 – 22:00, 연중무휴로 받고 있어요. 방문 돌봄은 신청한 날짜와 시간대에 매니저가 찾아갑니다.' },
-    { icon: 'wallet', title: '결제 · 취소 안내', text: '예상 비용은 신청할 때 미리 확인할 수 있고, 실제 결제는 돌봄이 끝난 뒤에 해요. 방문 12시간 전까지는 무료로 취소할 수 있어요.' },
+    { icon: 'wallet', title: '결제 · 취소 안내', text: '신청할 때 예상 비용을 확인할 수 있어요. 시연용이라 실제 금액은 청구되지 않아요. 방문 12시간 전까지는 무료로 취소할 수 있어요.' },
     { icon: 'heart', title: '안심 보장', text: '모든 매니저는 10단계 신원·건강 인증을 마쳤고 배상책임보험에도 가입했어요. 돌봄 중 문제가 생기면 다홈 고객센터가 끝까지 맡아 해결해 드려요.' },
     { icon: 'lock', title: '개인정보 보호', text: '보호자와 어르신 정보는 돌봄 매칭과 리포트 제공에만 써요. 매니저에게는 꼭 필요한 정보만 전달해요.' }
   ];
@@ -247,8 +247,7 @@
   ============================================================ */
   var PAY_METHODS = [
     { id: 'tosspay', name: '토스페이', tag: '추천 · 간편결제', recommend: true, desc: '토스 비밀번호만 입력하면 바로 결제', btnPrefix: '토스페이로', btnVerb: '결제하기', shortLabel: '토스페이' },
-    { id: 'card', name: '신용/체크카드', tag: '', recommend: false, desc: '등록한 카드로 안전하게 결제', btnPrefix: '신용/체크카드로', btnVerb: '결제하기', shortLabel: '신용/체크카드' },
-    { id: 'postpaid', name: '현장/후불 결제', tag: '30일 케어 상담용', recommend: false, desc: '방문 후 현장에서 결제해요', btnPrefix: '현장/후불 결제로', btnVerb: '신청하기', shortLabel: '현장/후불 결제' }
+    { id: 'card', name: '신용/체크카드', tag: '', recommend: false, desc: '등록한 카드로 안전하게 결제', btnPrefix: '신용/체크카드로', btnVerb: '결제하기', shortLabel: '신용/체크카드' }
   ];
   function getPayMethod(id) {
     for (var i = 0; i < PAY_METHODS.length; i++) if (PAY_METHODS[i].id === id) return PAY_METHODS[i];
@@ -283,9 +282,7 @@
       var sel = p.id === payMethodId;
       var logo = p.id === 'tosspay'
         ? '<span class="pay-method-logo pay-method-logo--toss" aria-hidden="true">t</span>'
-        : (p.id === 'card'
-          ? '<span class="pay-method-logo pay-method-logo--card" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/></svg></span>'
-          : '<span class="pay-method-logo pay-method-logo--cash" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>');
+        : '<span class="pay-method-logo pay-method-logo--card" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/></svg></span>';
       return '<button type="button" class="pay-method' + (sel ? ' is-selected' : '') + '" data-pay-method="' + p.id + '" role="radio" aria-checked="' + (sel ? 'true' : 'false') + '">' +
         '<span class="service-radio"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
         '<span class="pay-method-info"><span class="pay-method-name">' + esc(p.name) +
@@ -306,7 +303,7 @@
           '<div class="pay-total"><span>최종 결제 금액</span><strong>' + won(order.final) + '</strong></div>' +
         '</section>' +
         '<div class="pay-method-list" role="radiogroup" aria-label="결제 수단 선택">' + methodsHtml + '</div>' +
-        '<p class="sheet-disclaimer">' + (pm.id === 'postpaid' ? '현장/후불 결제는 30일 케어 상담 때 고르는 방식이에요. 방문 후 현장에서 결제해요.' : '결제 버튼을 누르면 ' + won(order.final) + '이 결제돼요. (시연용)') + '</p>',
+        '<p class="sheet-disclaimer">결제 버튼을 누르면 ' + won(order.final) + ' 결제를 시연해요.</p>',
       footer:
         '<button type="button" class="btn-primary btn-full pay-submit-btn" data-pay-submit>' +
           '<span>' + esc(btnLabel) + '</span>' +
@@ -316,28 +313,26 @@
     };
   }
   function processingHtml(pm, order) {
-    var postpaid = pm.id === 'postpaid';
     return '<div class="pay-processing" role="status" aria-live="polite">' +
       '<div class="pay-spinner" aria-hidden="true"></div>' +
-      '<h3 class="pay-processing-title">' + (postpaid ? '신청을 받고 있어요' : '결제하고 있어요') + '</h3>' +
-      '<p class="pay-processing-desc">' + esc(pm.name) + '로 ' + won(order.final) + (postpaid ? ' 신청을 접수하고 있어요…' : '을 결제하고 있어요…') + '</p>' +
+      '<h3 class="pay-processing-title">결제하고 있어요</h3>' +
+      '<p class="pay-processing-desc">' + esc(pm.name) + '로 ' + won(order.final) + '을 결제하고 있어요…</p>' +
     '</div>';
   }
   function receiptHtml(app) {
-    var pmId = app.paymentMethod || 'tosspay';
-    var pm = getPayMethod(pmId);
-    var label = app.paymentMethodLabel || pm.shortLabel;
-    var canceled = app.paymentStatus === 'canceled';
+    // 기존 미결제 접수는 저장된 결제수단을 다시 노출하거나 결제 완료로 표시하지 않는다.
     var postpaid = app.paymentStatus === 'postpaid';
-    var stateLabel = canceled ? '결제취소' : (postpaid ? '접수 완료' : '결제 완료');
+    var pmId = postpaid ? null : (app.paymentMethod || 'tosspay');
+    var canceled = app.paymentStatus === 'canceled';
+    var stateLabel = canceled ? '결제취소' : (postpaid ? '기존 접수 · 미결제' : '결제 완료');
     var brandLabel = pmId === 'tosspay' ? '토스페이' : (postpaid ? '다홈 접수' : '카드 결제');
     var markHtml = pmId === 'tosspay'
       ? '<span class="toss-mark" aria-hidden="true">t</span>'
       : '<span class="toss-mark toss-mark--plain" aria-hidden="true">₩</span>';
     var rows = '';
-    rows += '<div class="tr-row"><dt>결제수단</dt><dd>' + esc(label) + '</dd></div>';
+    if (!postpaid) rows += '<div class="tr-row"><dt>결제수단</dt><dd>' + esc(app.paymentMethodLabel || getPayMethod(pmId).shortLabel) + '</dd></div>';
     if (!postpaid && app.approvalNo) rows += '<div class="tr-row"><dt>승인번호</dt><dd class="tr-mono">' + esc(app.approvalNo) + '</dd></div>';
-    rows += '<div class="tr-row"><dt>' + (postpaid ? '결제 예정 금액' : '결제금액') + '</dt><dd>' + won(app.price) + '</dd></div>';
+    rows += '<div class="tr-row"><dt>' + (postpaid ? '예상 비용' : '결제금액') + '</dt><dd>' + won(app.price) + '</dd></div>';
     if (!canceled && !postpaid && app.paidAt) rows += '<div class="tr-row"><dt>결제일시</dt><dd>' + esc(fmtDateTime(app.paidAt)) + '</dd></div>';
     if (canceled && app.paymentCanceledAt) rows += '<div class="tr-row"><dt>취소일시</dt><dd>' + esc(fmtDateTime(app.paymentCanceledAt)) + '</dd></div>';
     rows += '<div class="tr-row"><dt>이용 서비스</dt><dd>' + esc(app.serviceName || '') + '</dd></div>';
@@ -362,7 +357,7 @@
         '<p class="receipt-desc">' + esc(app.serviceName || '') + ' · ' + esc(app.managerName || '') + ' 매니저</p>' +
       '</div>' +
       '<dl class="toss-receipt__rows">' + rows + '</dl>' +
-      '<p class="receipt-note">' + (canceled ? '결제가 취소돼 금액이 청구되지 않아요. (시연용)' : (postpaid ? '방문 후 현장에서 결제해요. (시연용)' : '시연용이라 실제 금액은 청구되지 않아요.')) + '</p>' +
+      '<p class="receipt-note">' + (canceled ? '결제가 취소돼 금액이 청구되지 않아요. (시연용)' : '시연용이라 실제 금액은 청구되지 않아요.') + '</p>' +
     '</div>';
   }
   function paymentBadgeHtml(app) {
@@ -375,7 +370,7 @@
       return '<span class="status-badge status-badge--canceled">결제취소 · ' + esc(app.paymentMethodLabel || '토스페이') + '</span>';
     }
     if (app.paymentStatus === 'postpaid') {
-      return '<span class="status-badge status-badge--postpaid">현장/후불 결제</span>';
+      return '<span class="status-badge status-badge--postpaid">기존 접수 · 미결제</span>';
     }
     return '';
   }
@@ -877,7 +872,7 @@
             handoverNoticeHtml() +
             '<div class="price-callout"><div class="price-callout__label"><span>예상 비용</span><small>시간당 ' + wonShort(m.hourly) + '원 × ' + svc.hours + '시간</small></div><strong class="price-big" id="directPrice">' + won(total) + '</strong></div>' +
             '<button type="button" class="random-switch" data-switch-random><span>⚡ 빠른 랜덤 배정으로 바꾸면 <strong>15% 할인</strong></span><svg class="glyph gf-16" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></button>' +
-            '<p class="sheet-disclaimer">결제는 돌봄이 끝난 뒤에 하고, 방문 12시간 전까지는 무료로 취소할 수 있어요.</p>',
+            '<p class="sheet-disclaimer">방문 12시간 전까지는 무료로 취소할 수 있어요.</p>',
           footer:
             '<button type="button" class="btn-primary btn-full" data-book><span>' + won(total) + ' · 돌봄 신청하기</span><svg class="glyph gf-18 cta-arrow" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></button>' +
             '<p class="foot-note">신청하면 매니저가 일정을 확인한 뒤 알림으로 알려드려요</p>'
@@ -922,7 +917,7 @@
         var order = currentOrder();
         var pm = getPayMethod(state.payMethod);
         api.update({
-          title: pm.id === 'postpaid' ? '접수 중' : '결제 중',
+          title: '결제 중',
           resetScroll: true,
           body: processingHtml(pm, order),
           footer: ''
@@ -939,20 +934,20 @@
             basePrice: order.basePrice, price: order.final, discountRate: 0, saved: 0,
             region: order.region, note: order.note, status: '접수 완료',
             paymentMethod: pm.id, paymentMethodLabel: pm.shortLabel,
-            paymentStatus: pm.id === 'postpaid' ? 'postpaid' : 'paid',
-            approvalNo: pm.id === 'postpaid' ? '' : genApprovalNo(),
-            paidAt: pm.id === 'postpaid' ? '' : paidAt,
+            paymentStatus: 'paid',
+            approvalNo: genApprovalNo(),
+            paidAt: paidAt,
             createdAt: paidAt
           };
           saveAppRecord(app);
           renderApps();
           renderBadges();
-          toast(pm.id === 'postpaid' ? '현장/후불 결제로 접수했어요' : pm.shortLabel + '로 결제했어요');
+          toast(pm.shortLabel + '로 결제했어요');
           state.paying = false;
           if (sheetStack.indexOf(sheetRef) !== -1) {
             state.step = 'receipt';
             sheetRef.update({
-              title: pm.id === 'postpaid' ? '접수 완료' : '결제 완료',
+              title: '결제 완료',
               resetScroll: true,
               body: receiptHtml(app),
               footer: '<div class="foot-actions"><button type="button" class="btn-soft" data-close-sheet>닫기</button><button type="button" class="btn-primary" data-go-apps>내 신청 보기</button></div>'
@@ -1099,7 +1094,7 @@
         var order = currentOrder();
         var pm = getPayMethod(state.payMethod);
         api.update({
-          title: pm.id === 'postpaid' ? '접수 중' : '결제 중',
+          title: '결제 중',
           resetScroll: true,
           body: processingHtml(pm, order),
           footer: ''
@@ -1123,20 +1118,20 @@
             basePrice: order.basePrice, price: order.final, discountRate: 15, saved: order.discount,
             region: order.region, note: '', status: '배정 완료',
             paymentMethod: pm.id, paymentMethodLabel: pm.shortLabel,
-            paymentStatus: pm.id === 'postpaid' ? 'postpaid' : 'paid',
-            approvalNo: pm.id === 'postpaid' ? '' : genApprovalNo(),
-            paidAt: pm.id === 'postpaid' ? '' : nowIso,
+            paymentStatus: 'paid',
+            approvalNo: genApprovalNo(),
+            paidAt: nowIso,
             createdAt: nowIso
           };
           saveAppRecord(app);
           renderApps();
           renderBadges();
-          toast(pm.id === 'postpaid' ? '현장/후불 결제로 접수했어요' : pm.shortLabel + '로 결제했어요');
+          toast(pm.shortLabel + '로 결제했어요');
           state.paying = false;
           if (sheetStack.indexOf(sheetRef) !== -1) {
             state.step = 'receipt';
             sheetRef.update({
-              title: pm.id === 'postpaid' ? '접수 완료' : '결제 완료',
+              title: '결제 완료',
               resetScroll: true,
               body: receiptHtml(app),
               footer: '<div class="foot-actions"><button type="button" class="btn-soft" data-close-sheet>닫기</button><button type="button" class="btn-primary" data-go-apps>내 신청 보기</button></div>'
@@ -1938,12 +1933,12 @@
     var payInfo = '';
     if (app.paymentStatus === 'paid') payInfo = '결제완료 · ' + (app.paymentMethodLabel || '토스페이');
     else if (app.paymentStatus === 'canceled') payInfo = '결제취소 · ' + (app.paymentMethodLabel || '토스페이');
-    else if (app.paymentStatus === 'postpaid') payInfo = '현장/후불 결제';
+    else if (app.paymentStatus === 'postpaid') payInfo = '기존 접수 · 미결제';
     var priceRows = isRandom
       ? '<div class="summary-row"><dt>정가</dt><dd><s>' + won(app.basePrice) + '</s></dd></div>' +
         '<div class="summary-row"><dt>랜덤 배정 15% 할인</dt><dd>-' + won(app.saved) + '</dd></div>' +
         '<div class="summary-row"><dt>최종 금액</dt><dd>' + won(app.price) + '<small>' + (payInfo || (won(app.saved) + ' 절약')) + '</small></dd></div>'
-      : '<div class="summary-row"><dt>예상 비용</dt><dd>' + won(app.price) + '<small>' + (payInfo || '돌봄이 끝나면 결제') + '</small></dd></div>';
+      : '<div class="summary-row"><dt>예상 비용</dt><dd>' + won(app.price) + (payInfo ? '<small>' + esc(payInfo) + '</small>' : '') + '</dd></div>';
     var payRow = '';
     if (app.paymentStatus === 'paid' && app.approvalNo) {
       payRow = '<div class="summary-row"><dt>승인번호</dt><dd class="tr-mono">' + esc(app.approvalNo) + '<small>' + esc(fmtDateTime(app.paidAt)) + '</small></dd></div>';
