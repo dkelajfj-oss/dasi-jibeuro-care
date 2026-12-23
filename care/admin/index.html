@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>다홈 · 예약 관리</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/care/care.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="split">
+        <h1>다홈 예약 관리</h1>
+        <button class="plain" id="logout" hidden>로그아웃</button>
+      </header>
+      <div class="err" role="alert" id="error"></div>
+      <form class="booking" id="login" hidden>
+        <label
+          >관리자 인증<input type="password" name="password" required autocomplete="current-password"
+        /></label>
+        <button class="btn-primary">로그인</button>
+      </form>
+      <section id="console" hidden>
+        <details class="panel" id="team">
+          <summary>매니저 관리</summary>
+          <div id="managers"></div>
+          <form id="add" class="booking">
+            <label>공개할 매니저 이름<input required name="name" maxlength="20" minlength="2" /></label>
+            <label>담당 지역<select name="region" id="regions"></select></label>
+            <label
+              >시간당 요금 (원)<input required name="hourly" type="number" min="1000" max="500000"
+            /></label>
+            <fieldset id="services"><legend>담당 서비스</legend></fieldset>
+            <p class="hint">
+              등록한 정보는 보호자에게 공개됩니다. 공개에 동의한 실제 매니저만 등록하세요.
+            </p>
+            <button class="btn-primary">매니저 등록</button>
+          </form>
+        </details>
+        <div class="split">
+          <h2>신청 내역</h2>
+          <button class="plain" id="refresh">최신 내역 보기</button>
+        </div>
+        <div id="queue"></div>
+        <button class="btn-soft" id="older" hidden>이전 신청 보기</button>
+      </section>
+    </main>
+    <script type="module" src="/care/admin/console.js"></script>
+  </body>
+</html>

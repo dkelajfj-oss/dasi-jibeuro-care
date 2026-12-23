@@ -1,0 +1,271 @@
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-padding: 20px;
+}
+button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.tab-panel:not(.is-active) {
+  display: none;
+}
+.plain,
+.region-chip {
+  min-height: 44px;
+  color: var(--pine);
+  font-size: 14px;
+  font-weight: 750;
+}
+.plain {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-header {
+  gap: 10px;
+}
+.home-header .brand-group {
+  margin-right: auto;
+}
+.care-footer,
+.split,
+.sheet-titlebar {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.care-footer {
+  padding: 18px 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.stack,
+.booking {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 24px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 18px;
+}
+.filters button {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 24px;
+  background: var(--surface);
+  font-size: 14px;
+  min-height: 44px;
+}
+.filters [aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--on-pine);
+}
+.panel,
+.callout,
+.policy {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.panel h2,
+.sheet-titlebar h2,
+.policy h2 {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.panel p,
+.hint,
+.policy p,
+.policy li,
+.callout {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.panel p {
+  margin: 6px 0;
+}
+.panel .btn-primary,
+.panel .btn-soft,
+.panel .btn-danger-soft {
+  margin-top: 12px;
+  min-height: 46px;
+}
+.callout {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  margin: 0 0 14px;
+}
+.policy {
+  margin: 16px 0;
+}
+.policy h3 {
+  font-size: 17px;
+  margin: 19px 0 5px;
+}
+#sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  border: none;
+  width: min(100%, 540px);
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  max-height: 91dvh;
+  overflow: auto;
+  padding: 0 20px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+}
+#sheet[open] {
+  animation: enter 0.22s ease-out;
+}
+#sheet::backdrop {
+  background: rgba(14, 29, 21, 0.5);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.sheet-titlebar {
+  position: sticky;
+  top: 0;
+  padding: 14px 0 8px;
+  background: var(--bg);
+  z-index: 2;
+}
+.sheet-titlebar button {
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+}
+.booking label,
+.booking fieldset {
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.booking input:not([type='checkbox']),
+.booking select,
+.panel select {
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 12px;
+  min-height: 48px;
+  width: 100%;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.booking .check {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.booking [type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--pine);
+}
+.booking details {
+  font-size: 14px;
+  line-height: 1.68;
+}
+.booking summary {
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--pine);
+  font-weight: 700;
+}
+.err {
+  color: var(--coral);
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.err:empty {
+  display: none;
+}
+.status {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--pine-soft);
+  color: var(--pine-deep);
+  font-weight: 700;
+}
+.total {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--pine);
+}
+.admin-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 16px 60px;
+}
+.admin-shell h1 {
+  font-size: 23px;
+}
+.admin-shell .panel {
+  margin-top: 14px;
+}
+.admin-shell .booking {
+  max-width: 480px;
+}
+.admin-shell details > summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+@keyframes enter {
+  from {
+    opacity: 0.6;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sheet[open] {
+    animation: none;
+  }
+}
+@media (min-width: 650px) {
+  #sheet {
+    inset: 0;
+    margin: auto;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .home-header {
+    gap: 4px;
+  }
+  .home-header .plain {
+    font-size: 12px;
+  }
+  .region-chip {
+    padding-inline: 8px;
+  }
+  .hero h2 {
+    font-size: 23px;
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko" data-wide>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F2E9" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>다홈 · 천안 돌봄 예약</title>
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/care/care.css" />
+  </head>
+  <body id="bookingApp">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <div id="app" class="app">
+      <main id="main">
+        <section class="tab-panel is-active" id="tab-home" data-panel="home" aria-labelledby="homeTitle">
+          <header class="home-header">
+            <!--brand--><button type="button" class="region-chip" id="region">지역 선택</button>
+            <button class="plain" id="notice">이용 안내</button>
+          </header>
+          <div id="serviceState" role="status" class="callout">예약 가능 여부를 확인하고 있어요.</div>
+          <div class="home-grid">
+            <section class="hero reveal">
+              <div class="hero-copy">
+                <p class="hero-kicker">천안 퇴원 후 단기 돌봄</p>
+                <h2>퇴원 후 첫 30일,<br />집에서도 안심하세요</h2>
+                <p class="hero-sub">외래 동행부터 식사 준비까지<br />필요한 돌봄을 신청해 보세요.</p>
+                <button class="btn-primary hero-cta" data-open="managers">
+                  돌봄 매니저 찾기
+                  <svg class="glyph gf-18 cta-arrow" aria-hidden="true">
+                    <use href="#glyph-arrow-right"></use>
+                  </svg>
+                </button>
+                <p class="cta-note">운영자가 일정을 확인한 뒤 확정해요.</p>
+              </div>
+              <!--art-->
+            </section>
+            <!--quick-->
+            <section class="random-home reveal">
+              <div class="random-top">
+                <div class="random-badge-row">
+                  <span class="random-pill">⚡ 빠른 랜덤 배정</span
+                  ><span class="discount-pill">15% 할인</span>
+                </div>
+                <h2>매니저를 고를 시간이 없다면<br />일정에 맞춰 신청하세요</h2>
+                <p class="random-desc">선택한 시간에 가능한 매니저를 찾아드려요.</p>
+              </div>
+              <div class="random-bottom">
+                <div class="random-price-preview">
+                  <span class="rp-label">외래 동행 3시간 기준</span
+                  ><span class="rp-values"><s>54,000원</s> → <strong>45,900원</strong></span>
+                </div>
+                <button class="btn-random-cta" id="random">
+                  15% 할인으로 신청하기
+                  <svg class="glyph gf-18" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+                </button>
+              </div>
+              <span class="random-grain" aria-hidden="true"></span>
+            </section>
+          </div>
+          <footer class="care-footer">
+            <button class="plain" data-policy>개인정보처리방침</button><span>다홈 · 천안</span>
+          </footer>
+        </section>
+        <section class="tab-panel" data-panel="managers" hidden>
+          <header class="page-header">
+            <h1>매니저 찾기</h1>
+            <button class="region-chip" id="chooseRegion">지역 선택</button>
+          </header>
+          <div id="filters" class="filters"></div>
+          <div id="roster" class="stack"></div>
+        </section>
+        <section class="tab-panel" data-panel="report" hidden>
+          <header class="page-header">
+            <h1>돌봄 진행 현황</h1>
+            <button class="plain" data-refresh>새로고침</button>
+          </header>
+          <div class="stack" id="progress"></div>
+        </section>
+        <section class="tab-panel" data-panel="apps" hidden>
+          <header class="page-header">
+            <h1>내 신청</h1>
+            <button class="plain" data-refresh>새로고침</button>
+          </header>
+          <p class="hint">이 기기에서 신청한 내역이에요. 앱을 삭제하면 내역을 다시 조회할 수 없어요.</p>
+          <div class="stack" id="history"></div>
+          <footer class="care-footer">
+            <button class="plain" data-policy>개인정보처리방침</button>
+          </footer>
+        </section>
+      </main>
+      <!--nav-->
+    </div>
+    <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+    <script src="/care/glyphs.js"></script>
+    <script type="module" src="/care/guardian.js"></script>
+  </body>
+</html>
