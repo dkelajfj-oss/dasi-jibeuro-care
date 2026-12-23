@@ -23,3 +23,4 @@ for (const [, file] of titles.matchAll(/url\(\.\/files\/([\w-]+\.woff2)\)/g)) {
 }
 writeFileSync(new URL('fonts.css', output), body + '\n/*\n' + license + '\n*/\n' + titles);
 await import('./build-care.mjs');
+await import('./build-app.mjs');

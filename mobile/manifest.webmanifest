@@ -1,0 +1,17 @@
+{
+  "id": "/app/",
+  "name": "다홈 · 돌봄 예약 체험",
+  "short_name": "다홈 데모",
+  "lang": "ko",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#F6F2E9",
+  "description": "천안 단기 돌봄 매니저 찾기와 예약 신청을 시연합니다.",
+  "icons": [
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}
